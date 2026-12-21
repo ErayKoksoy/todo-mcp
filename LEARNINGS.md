@@ -1,30 +1,30 @@
 # Learnings
 
-## Doel van het project
+## Project goal
 
-Dit project is mijn leeromgeving voor het bouwen en koppelen van een MCP-server. De to-do-app gebruik ik als concreet voorbeeld om de concepten in een kleine, begrijpelijke applicatie te onderzoeken.
+This project is my learning environment for building and connecting an MCP server. I use the to-do app as a small, practical example.
 
-## Wat ik heb gedaan
+## What I built
 
-- Een eenvoudige to-do-app in Python opgezet.
-- De applicatie verdeeld over een interface, kernlogica en opslag.
-- Een `mcp_server/`-onderdeel toegevoegd om MCP-serverintegratie te verkennen.
-- De bestaande app gebruikt als uitgangspunt voor mijn leerdoel rond MCP.
+- A simple to-do application in Python.
+- Separate components for the user interface, application logic, and storage.
+- An MCP server that exposes to-do functionality as tools.
+- A connection between the MCP server and Claude Desktop.
 
-## Wat ik leer
+## What I learned
 
-### Applicatiestructuur
+### Application structure
 
-Ik leer hoe ik interface, applicatielogica en opslag gescheiden kan houden. Dat maakt duidelijker welk onderdeel verantwoordelijk is voor welke taak.
+I learned how separating the interface, application logic, and storage makes the responsibilities of each part clearer.
 
-### MCP-serverintegratie
+### MCP integration
 
-Ik onderzoek hoe een MCP-server aansluit op een applicatie en hoe applicatiefuncties via die server beschikbaar kunnen worden gemaakt.
+I explored how an MCP server connects to an application and makes its functionality available to an MCP client. I also tested tool calls through Claude Desktop.
 
-### Werken met een praktisch voorbeeld
+### Testing and logging
 
-De to-do-app houdt het project klein en overzichtelijk. Daardoor kan ik me richten op het begrijpen van de MCP-koppeling zonder dat de voorbeeldapplicatie zelf onnodig complex wordt.
+I used server logs to verify that MCP tool calls were processed and that tasks were added.
 
-## Volgende stap
+## Next step
 
-De MCP-server is getest met Claude Desktop aan de hand van de to-do-app. Als volgende stap wil ik de server toepassen in een realistischer scenario: een grotere en complexere applicatie met concrete gebruikersbehoeften en relevante data. Zo kan ik onderzoeken hoe MCP-tools veilig en betrouwbaar aansluiten op een echte workflow.
+The MCP server has been tested with Claude Desktop using the to-do app. As a next step, I want to explore integrating MCP into a larger, more complex application that I developed myself and that is currently used at my school. This will help me understand how MCP tools can support a real application and workflow.

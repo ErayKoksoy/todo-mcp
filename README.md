@@ -1,71 +1,46 @@
 ﻿# todo-mcp
 
-Een leerproject waarin ik onderzoek hoe je een MCP-server bouwt en aansluit op een bestaande applicatie. De to-do-app dient als praktisch voorbeeld: de focus ligt op de koppeling met MCP, niet alleen op het maken van een to-do-lijst.
+A learning project about building an MCP server and connecting it to an application. The to-do app is a practical example; the main focus is understanding how an MCP server can expose application functionality to an MCP client.
 
-## Projectdoel
+## Project goal
 
-Ik gebruik een eenvoudige Python-applicatie om te leren hoe applicatiefuncties beschikbaar kunnen worden gemaakt via een MCP-server. Zo kan ik stap voor stap verkennen hoe een MCP-client met de functionaliteit van een applicatie communiceert.
+I use a small Python application to explore how an MCP server can make application features available to a client such as Claude Desktop.
 
-## Onderdelen
-
-- **`gui.py`** — de Tkinter-interface van de to-do-app
-- **`todo_core/`** — de logica en JSON-opslag van de app
-- **`mcp_server/`** — het onderdeel waarmee ik leer een MCP-server aan de app te koppelen
-
-## Projectstructuur
+## Project structure
 
 ```text
 todo-mcp/
-├── todo_core/       # Logica en opslag in JSON
-├── mcp_server/      # MCP-serveronderdeel
-└── gui.py           # Grafische interface
+├── todo_core/       # Application logic and JSON storage
+├── mcp_server/      # MCP server implementation
+└── gui.py           # Tkinter graphical interface
 ```
 
-## De app starten
+## Run the app
 
-Voer vanuit de projectmap uit:
+From the project directory, run:
 
 ```bash
 python gui.py
 ```
 
-## Wat ik met dit project laat zien
+## Tested with Claude Desktop
 
-- Ik kan een kleine Python-applicatie opdelen in onderdelen met eigen verantwoordelijkheden.
-- Ik gebruik een bestaande app als voorbeeld om MCP-serverintegratie te verkennen.
-- Ik leer hoe applicatielogica en een MCP-server zich tot elkaar kunnen verhouden.
+I connected the MCP server to Claude Desktop and tested adding tasks through chat. The server logs show that it processed the tool calls and added the tasks.
 
-## Technologieën
+### Claude chat
+
+![Claude uses the MCP server to add tasks](images/claude-chat.png)
+
+### Server logs
+
+![Server logs showing processed MCP calls](images/mcp-logger.png)
+
+## Technologies
 
 - Python
 - Tkinter
 - JSON
 - MCP
-- Claude desktop
+- Claude Desktop
 
-## Getest met Claude
-
-Ik heb de MCP-server verbonden met Claude Desktop. In de chat heb ik Claude gevraagd taken toe te voegen. De logger laat zien dat de MCP-server de tool-aanroepen heeft verwerkt en de taken heeft toegevoegd.
-
-### Claude-chat
-
-![Claude gebruikt de MCP-server om taken toe te voegen](images/claude-chat.png)
-
-### Logger
-
-![Logger toont de verwerkte MCP-aanroepen en toegevoegde taken](images/mcp-logger.png)
-
-Voorbeeld uit de logger:
-
-```text
-Processing request of type CallToolRequest
-Taak toegevoegd: {'id': 6, 'title': 'Login afwerken', ...}
-
-Processing request of type CallToolRequest
-Taak toegevoegd: {'id': 7, 'title': 'Afspraak met CTO John Doe', ...}
-
-Processing request of type CallToolRequest
-Taak toegevoegd: {'id': 8, 'title': 'Deployen', ...}
-```
-
-De screenshots tonen de test in Claude en de bijbehorende logger-uitvoer. Zie [`LEARNINGS.md`](LEARNINGS.md) voor wat ik tijdens dit project heb onderzocht.
+See [`LEARNINGS.md`](LEARNINGS.md) for what I learned and my next steps.
